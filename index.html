@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办事项</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 128, 0, 0.15);
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2e7d32;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        .stat-item {
+            background: #e8f5e9;
+            padding: 12px 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #66bb6a;
+            margin-top: 2px;
+        }
+
+        .input-section {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .task-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #c8e6c9;
+            border-radius: 15px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #f1f8e9;
+        }
+
+        .task-input:focus {
+            border-color: #81c784;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(129, 199, 132, 0.2);
+        }
+
+        .task-input::placeholder {
+            color: #a5d6a7;
+        }
+
+        .add-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .add-btn:active {
+            transform: translateY(0);
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            background: #fafafa;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .task-item:hover {
+            box-shadow: 0 4px 15px rgba(0, 128, 0, 0.1);
+        }
+
+        .task-item.completed {
+            background: #f1f8e9;
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #81c784;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox:hover {
+            border-color: #66bb6a;
+            background: #e8f5e9;
+        }
+
+        .task-checkbox.checked {
+            background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+            border-color: #66bb6a;
+        }
+
+        .task-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 1rem;
+            color: #333;
+            transition: all 0.3s ease;
+            word-break: break-word;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #a5d6a7;
+        }
+
+        .delete-btn {
+            width: 36px;
+            height: 36px;
+            background: #ffebee;
+            color: #e53935;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 12px;
+            flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .delete-btn:active {
+            transform: scale(0.95);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #a5d6a7;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .empty-state-text {
+            font-size: 1.1rem;
+        }
+
+        .clear-all-btn {
+            width: 100%;
+            padding: 15px;
+            background: #fff3e0;
+            color: #ff7043;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .clear-all-btn:hover {
+            background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+                margin-top: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                gap: 15px;
+            }
+
+            .stat-item {
+                min-width: 100px;
+                padding: 10px 15px;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .input-section {
+                flex-direction: column;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+            .task-item {
+                padding: 15px;
+            }
+
+            .task-text {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>待办事项</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="pending-count">0</div>
+                    <div class="stat-label">待完成</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="completed-count">0</div>
+                    <div class="stat-label">已完成</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <input type="text" class="task-input" id="task-input" placeholder="添加新的待办事项...">
+            <button class="add-btn" id="add-btn">添加</button>
+        </div>
+
+        <ul class="task-list" id="task-list"></ul>
+
+        <button class="clear-all-btn" id="clear-all-btn">清空所有任务</button>
+    </div>
+
+    <script>
+        /**
+         * 待办事项管理器类
+         * 负责管理所有待办事项的添加、删除、完成状态切换等操作
+         */
+        class TodoManager {
+            /**
+             * 构造函数
+             * 初始化待办事项管理器，加载本地存储的任务数据
+             */
+            constructor() {
+                this.tasks = this.loadTasks();
+                this.initElements();
+                this.bindEvents();
+                this.render();
+            }
+
+            /**
+             * 初始化DOM元素引用
+             */
+            initElements() {
+                this.taskInput = document.getElementById('task-input');
+                this.addBtn = document.getElementById('add-btn');
+                this.taskList = document.getElementById('task-list');
+                this.pendingCount = document.getElementById('pending-count');
+                this.completedCount = document.getElementById('completed-count');
+                this.clearAllBtn = document.getElementById('clear-all-btn');
+            }
+
+            /**
+             * 绑定事件监听器
+             */
+            bindEvents() {
+                this.addBtn.addEventListener('click', () => this.addTask());
+                this.taskInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.addTask();
+                    }
+                });
+                this.clearAllBtn.addEventListener('click', () => this.clearAllTasks());
+            }
+
+            /**
+             * 从本地存储加载任务数据
+             * @returns {Array} 任务数组
+             */
+            loadTasks() {
+                const tasks = localStorage.getItem('todo-tasks');
+                return tasks ? JSON.parse(tasks) : [];
+            }
+
+            /**
+             * 保存任务数据到本地存储
+             */
+            saveTasks() {
+                localStorage.setItem('todo-tasks', JSON.stringify(this.tasks));
+            }
+
+            /**
+             * 添加新任务
+             */
+            addTask() {
+                const text = this.taskInput.value.trim();
+                if (!text) {
+                    this.taskInput.focus();
+                    return;
+                }
+
+                const newTask = {
+                    id: Date.now(),
+                    text: text,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.tasks.unshift(newTask);
+                this.saveTasks();
+                this.taskInput.value = '';
+                this.render();
+            }
+
+            /**
+             * 切换任务的完成状态
+             * @param {number} taskId - 任务ID
+             */
+            toggleTask(taskId) {
+                const task = this.tasks.find(t => t.id === taskId);
+                if (task) {
+                    task.completed = !task.completed;
+                    this.saveTasks();
+                    this.render();
+                }
+            }
+
+            /**
+             * 删除任务
+             * @param {number} taskId - 任务ID
+             */
+            deleteTask(taskId) {
+                this.tasks = this.tasks.filter(t => t.id !== taskId);
+                this.saveTasks();
+                this.render();
+            }
+
+            /**
+             * 清空所有任务
+             */
+            clearAllTasks() {
+                if (this.tasks.length === 0) {
+                    return;
+                }
+
+                if (confirm('确定要清空所有任务吗？')) {
+                    this.tasks = [];
+                    this.saveTasks();
+                    this.render();
+                }
+            }
+
+            /**
+             * 更新统计信息
+             */
+            updateStats() {
+                const pending = this.tasks.filter(t => !t.completed).length;
+                const completed = this.tasks.filter(t => t.completed).length;
+
+                this.pendingCount.textContent = pending;
+                this.completedCount.textContent = completed;
+            }
+
+            /**
+             * 渲染任务列表
+             */
+            render() {
+                this.updateStats();
+
+                if (this.tasks.length === 0) {
+                    this.taskList.innerHTML = `
+                        <li class="empty-state">
+                            <div class="empty-state-icon">📝</div>
+                            <div class="empty-state-text">暂无待办事项，开始添加吧！</div>
+                        </li>
+                    `;
+                    return;
+                }
+
+                this.taskList.innerHTML = this.tasks.map(task => `
+                    <li class="task-item ${task.completed ? 'completed' : ''}" data-id="${task.id}">
+                        <div class="task-checkbox ${task.completed ? 'checked' : ''}" onclick="todoManager.toggleTask(${task.id})"></div>
+                        <span class="task-text">${this.escapeHtml(task.text)}</span>
+                        <button class="delete-btn" onclick="todoManager.deleteTask(${task.id})">✕</button>
+                    </li>
+                `).join('');
+            }
+
+            /**
+             * 转义HTML特殊字符，防止XSS攻击
+             * @param {string} text - 要转义的文本
+             * @returns {string} 转义后的文本
+             */
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        // 初始化待办事项管理器实例
+        const todoManager = new TodoManager();
+    </script>
+</body>
+</html>
