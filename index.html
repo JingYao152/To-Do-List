@@ -782,7 +782,32 @@
                 if (task) {
                     task.completed = !task.completed;
                     this.saveTasks();
-                    this.render();
+                    this.updateTaskItem(taskId);
+                    this.updateStats();
+                }
+            }
+
+            /**
+             * 更新单个任务项的DOM
+             * @param {number} taskId - 任务ID
+             */
+            updateTaskItem(taskId) {
+                const task = this.tasks.find(t => t.id === taskId);
+                if (!task) return;
+
+                const taskItem = this.taskList.querySelector(`[data-id="${taskId}"]`);
+                if (!taskItem) return;
+
+                taskItem.classList.remove('slide-in-animation');
+                void taskItem.offsetWidth;
+                taskItem.classList.add('slide-in-animation');
+
+                if (task.completed) {
+                    taskItem.classList.add('completed');
+                    taskItem.querySelector('.task-checkbox').classList.add('checked');
+                } else {
+                    taskItem.classList.remove('completed');
+                    taskItem.querySelector('.task-checkbox').classList.remove('checked');
                 }
             }
 
@@ -836,13 +861,40 @@
 
                 const task = this.tasks.find(t => t.id === this.editingTaskId);
                 if (task) {
+                    const oldPriority = task.priority;
                     task.text = text;
                     const selectedPriorityBtn = document.querySelector('.modal-priority-section .priority-btn.selected');
                     task.priority = selectedPriorityBtn ? selectedPriorityBtn.dataset.priority : 'low';
                     this.saveTasks();
-                    this.render();
+                    this.updateEditedTaskItem(task.id);
                 }
                 this.closeModal();
+            }
+
+            /**
+             * 更新编辑后的任务项DOM
+             * @param {number} taskId - 任务ID
+             */
+            updateEditedTaskItem(taskId) {
+                const task = this.tasks.find(t => t.id === taskId);
+                if (!task) return;
+
+                const taskItem = this.taskList.querySelector(`[data-id="${taskId}"]`);
+                if (!taskItem) return;
+
+                taskItem.classList.remove('slide-in-animation');
+                void taskItem.offsetWidth;
+                taskItem.classList.add('slide-in-animation');
+
+                taskItem.classList.remove('priority-low', 'priority-medium', 'priority-high', 'priority-urgent');
+                taskItem.classList.add(`priority-${task.priority}`);
+
+                taskItem.querySelector('.task-text').textContent = this.escapeHtml(task.text);
+
+                const badge = taskItem.querySelector('.priority-badge');
+                badge.classList.remove('low', 'medium', 'high', 'urgent');
+                badge.classList.add(task.priority);
+                badge.textContent = this.getPriorityText(task.priority);
             }
 
             /**
