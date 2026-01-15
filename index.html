@@ -71,9 +71,13 @@
         }
 
         .input-section {
+            margin-bottom: 25px;
+        }
+
+        .task-input-row {
             display: flex;
             gap: 12px;
-            margin-bottom: 25px;
+            margin-bottom: 12px;
         }
 
         .task-input {
@@ -119,6 +123,87 @@
             transform: translateY(0);
         }
 
+        .priority-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .priority-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .priority-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .priority-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .priority-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .priority-btn.low {
+            color: #4caf50;
+            border-color: #c8e6c9;
+            background: #e8f5e9;
+        }
+
+        .priority-btn.low.selected {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .priority-btn.medium {
+            color: #ff9800;
+            border-color: #ffe0b2;
+            background: #fff3e0;
+        }
+
+        .priority-btn.medium.selected {
+            background: #ff9800;
+            color: white;
+            border-color: #ff9800;
+        }
+
+        .priority-btn.high {
+            color: #f44336;
+            border-color: #ffcdd2;
+            background: #ffebee;
+        }
+
+        .priority-btn.high.selected {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .priority-btn.urgent {
+            color: #9c27b0;
+            border-color: #e1bee7;
+            background: #f3e5f5;
+        }
+
+        .priority-btn.urgent.selected {
+            background: #9c27b0;
+            color: white;
+            border-color: #9c27b0;
+        }
+
         .task-list {
             list-style: none;
         }
@@ -133,6 +218,7 @@
             transition: all 0.3s ease;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             animation: slideIn 0.3s ease;
+            border-left: 4px solid transparent;
         }
 
         @keyframes slideIn {
@@ -152,6 +238,22 @@
 
         .task-item.completed {
             background: #f1f8e9;
+        }
+
+        .task-item.priority-low {
+            border-left-color: #4caf50;
+        }
+
+        .task-item.priority-medium {
+            border-left-color: #ff9800;
+        }
+
+        .task-item.priority-high {
+            border-left-color: #f44336;
+        }
+
+        .task-item.priority-urgent {
+            border-left-color: #9c27b0;
         }
 
         .task-checkbox {
@@ -185,17 +287,79 @@
             font-weight: bold;
         }
 
-        .task-text {
+        .task-content {
             flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-text {
             font-size: 1rem;
             color: #333;
             transition: all 0.3s ease;
             word-break: break-word;
+            flex: 1;
         }
 
         .task-item.completed .task-text {
             text-decoration: line-through;
             color: #a5d6a7;
+        }
+
+        .priority-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .priority-badge.low {
+            background: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .priority-badge.medium {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .priority-badge.high {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        .priority-badge.urgent {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            margin-left: 12px;
+        }
+
+        .edit-btn {
+            width: 36px;
+            height: 36px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .edit-btn:hover {
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+            color: white;
+            transform: scale(1.05);
         }
 
         .delete-btn {
@@ -210,18 +374,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-left: 12px;
-            flex-shrink: 0;
+            font-size: 1rem;
         }
 
         .delete-btn:hover {
             background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);
             color: white;
             transform: scale(1.05);
-        }
-
-        .delete-btn:active {
-            transform: scale(0.95);
         }
 
         .empty-state {
@@ -237,6 +396,24 @@
 
         .empty-state-text {
             font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .load-sample-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-sample-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
         }
 
         .clear-all-btn {
@@ -256,6 +433,117 @@
         .clear-all-btn:hover {
             background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
             color: white;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #c8e6c9;
+            border-radius: 15px;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-input:focus {
+            border-color: #81c784;
+            box-shadow: 0 0 0 4px rgba(129, 199, 132, 0.2);
+        }
+
+        .modal-priority-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-priority-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .modal-priority-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn.cancel {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .modal-btn.cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
         }
 
         @media (max-width: 480px) {
@@ -285,7 +573,7 @@
                 font-size: 1.5rem;
             }
 
-            .input-section {
+            .task-input-row {
                 flex-direction: column;
             }
 
@@ -299,6 +587,20 @@
 
             .task-text {
                 font-size: 0.95rem;
+            }
+
+            .task-actions {
+                margin-left: 8px;
+            }
+
+            .edit-btn,
+            .delete-btn {
+                width: 32px;
+                height: 32px;
+            }
+
+            .priority-badge {
+                display: none;
             }
         }
     </style>
@@ -320,13 +622,44 @@
         </div>
 
         <div class="input-section">
-            <input type="text" class="task-input" id="task-input" placeholder="你今天打算做些什么？">
-            <button class="add-btn" id="add-btn">➕ 添加任务</button>
+            <div class="task-input-row">
+                <input type="text" class="task-input" id="task-input" placeholder="你今天打算做些什么？">
+                <button class="add-btn" id="add-btn">➕ 添加任务</button>
+            </div>
+            <div class="priority-section">
+                <span class="priority-label">优先级：</span>
+                <div class="priority-options">
+                    <button class="priority-btn low selected" data-priority="low">🟢 低</button>
+                    <button class="priority-btn medium" data-priority="medium">🟡 中</button>
+                    <button class="priority-btn high" data-priority="high">🔴 高</button>
+                    <button class="priority-btn urgent" data-priority="urgent">🟣 紧急</button>
+                </div>
+            </div>
         </div>
 
         <ul class="task-list" id="task-list"></ul>
 
         <button class="clear-all-btn" id="clear-all-btn">清空所有任务</button>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <h3>编辑任务</h3>
+            <input type="text" class="modal-input" id="modal-input" placeholder="修改任务内容...">
+            <div class="modal-priority-section">
+                <label class="modal-priority-label">优先级：</label>
+                <div class="modal-priority-options">
+                    <button class="priority-btn low selected" data-priority="low">🟢 低</button>
+                    <button class="priority-btn medium" data-priority="medium">🟡 中</button>
+                    <button class="priority-btn high" data-priority="high">🔴 高</button>
+                    <button class="priority-btn urgent" data-priority="urgent">🟣 紧急</button>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" id="modal-cancel">取消</button>
+                <button class="modal-btn confirm" id="modal-confirm">保存</button>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -341,6 +674,8 @@
              */
             constructor() {
                 this.tasks = this.loadTasks();
+                this.selectedPriority = 'low';
+                this.editingTaskId = null;
                 this.initElements();
                 this.bindEvents();
                 this.render();
@@ -356,6 +691,10 @@
                 this.pendingCount = document.getElementById('pending-count');
                 this.completedCount = document.getElementById('completed-count');
                 this.clearAllBtn = document.getElementById('clear-all-btn');
+                this.modalOverlay = document.getElementById('modal-overlay');
+                this.modalInput = document.getElementById('modal-input');
+                this.modalCancel = document.getElementById('modal-cancel');
+                this.modalConfirm = document.getElementById('modal-confirm');
             }
 
             /**
@@ -368,7 +707,30 @@
                         this.addTask();
                     }
                 });
-                this.clearAllBtn.addEventListener('click', () => this.clearAllTasks());
+                this.clearAllBtn.addEventListener('click', () => this.confirmClearAllTasks());
+
+                document.querySelectorAll('.input-section .priority-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.input-section .priority-btn').forEach(b => b.classList.remove('selected'));
+                        e.target.classList.add('selected');
+                        this.selectedPriority = e.target.dataset.priority;
+                    });
+                });
+
+                this.modalCancel.addEventListener('click', () => this.closeModal());
+                this.modalConfirm.addEventListener('click', () => this.saveEditTask());
+                this.modalOverlay.addEventListener('click', (e) => {
+                    if (e.target === this.modalOverlay) {
+                        this.closeModal();
+                    }
+                });
+
+                document.querySelectorAll('.modal-priority-section .priority-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.modal-priority-section .priority-btn').forEach(b => b.classList.remove('selected'));
+                        e.target.classList.add('selected');
+                    });
+                });
             }
 
             /**
@@ -401,6 +763,7 @@
                     id: Date.now(),
                     text: text,
                     completed: false,
+                    priority: this.selectedPriority,
                     createdAt: new Date().toISOString()
                 };
 
@@ -434,18 +797,84 @@
             }
 
             /**
-             * 清空所有任务
+             * 打开编辑模态框
+             * @param {number} taskId - 任务ID
              */
-            clearAllTasks() {
+            openEditModal(taskId) {
+                const task = this.tasks.find(t => t.id === taskId);
+                if (!task) return;
+
+                this.editingTaskId = taskId;
+                this.modalInput.value = task.text;
+                document.querySelectorAll('.modal-priority-section .priority-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                    if (btn.dataset.priority === task.priority) {
+                        btn.classList.add('selected');
+                    }
+                });
+                this.modalOverlay.classList.add('active');
+                this.modalInput.focus();
+            }
+
+            /**
+             * 关闭编辑模态框
+             */
+            closeModal() {
+                this.modalOverlay.classList.remove('active');
+                this.editingTaskId = null;
+            }
+
+            /**
+             * 保存编辑后的任务
+             */
+            saveEditTask() {
+                const text = this.modalInput.value.trim();
+                if (!text) {
+                    this.modalInput.focus();
+                    return;
+                }
+
+                const task = this.tasks.find(t => t.id === this.editingTaskId);
+                if (task) {
+                    task.text = text;
+                    const selectedPriorityBtn = document.querySelector('.modal-priority-section .priority-btn.selected');
+                    task.priority = selectedPriorityBtn ? selectedPriorityBtn.dataset.priority : 'low';
+                    this.saveTasks();
+                    this.render();
+                }
+                this.closeModal();
+            }
+
+            /**
+             * 确认清空所有任务
+             */
+            confirmClearAllTasks() {
                 if (this.tasks.length === 0) {
                     return;
                 }
 
-                if (confirm('确定要清空所有任务吗？')) {
+                const confirmed = confirm('确定要清空所有任务吗？此操作不可恢复！');
+                if (confirmed) {
                     this.tasks = [];
                     this.saveTasks();
                     this.render();
                 }
+            }
+
+            /**
+             * 加载示例任务
+             */
+            loadSampleTasks() {
+                const sampleTasks = [
+                    { id: Date.now(), text: '学习新技术栈', completed: false, priority: 'high', createdAt: new Date().toISOString() },
+                    { id: Date.now() + 1, text: '完成项目文档', completed: false, priority: 'medium', createdAt: new Date().toISOString() },
+                    { id: Date.now() + 2, text: '回复重要邮件', completed: true, priority: 'urgent', createdAt: new Date().toISOString() },
+                    { id: Date.now() + 3, text: '整理工作笔记', completed: false, priority: 'low', createdAt: new Date().toISOString() }
+                ];
+
+                this.tasks = [...sampleTasks, ...this.tasks];
+                this.saveTasks();
+                this.render();
             }
 
             /**
@@ -460,6 +889,21 @@
             }
 
             /**
+             * 获取优先级显示文本
+             * @param {string} priority - 优先级
+             * @returns {string} 显示文本
+             */
+            getPriorityText(priority) {
+                const texts = {
+                    low: '低',
+                    medium: '中',
+                    high: '高',
+                    urgent: '紧急'
+                };
+                return texts[priority] || '低';
+            }
+
+            /**
              * 渲染任务列表
              */
             render() {
@@ -470,16 +914,23 @@
                         <li class="empty-state">
                             <div class="empty-state-icon">📝</div>
                             <div class="empty-state-text">暂无待办事项，开始添加吧！</div>
+                            <button class="load-sample-btn" onclick="todoManager.loadSampleTasks()">📥 加载示例任务</button>
                         </li>
                     `;
                     return;
                 }
 
                 this.taskList.innerHTML = this.tasks.map(task => `
-                    <li class="task-item ${task.completed ? 'completed' : ''}" data-id="${task.id}">
+                    <li class="task-item ${task.completed ? 'completed' : ''} priority-${task.priority}" data-id="${task.id}">
                         <div class="task-checkbox ${task.completed ? 'checked' : ''}" onclick="todoManager.toggleTask(${task.id})"></div>
-                        <span class="task-text">${this.escapeHtml(task.text)}</span>
-                        <button class="delete-btn" onclick="todoManager.deleteTask(${task.id})">✕</button>
+                        <div class="task-content">
+                            <span class="task-text">${this.escapeHtml(task.text)}</span>
+                            <span class="priority-badge ${task.priority}">${this.getPriorityText(task.priority)}</span>
+                        </div>
+                        <div class="task-actions">
+                            <button class="edit-btn" onclick="todoManager.openEditModal(${task.id})" title="编辑">✏️</button>
+                            <button class="delete-btn" onclick="todoManager.deleteTask(${task.id})" title="删除">✕</button>
+                        </div>
                     </li>
                 `).join('');
             }
