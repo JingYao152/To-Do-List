@@ -30,6 +30,9 @@ class TodoManager {
         this.modalInput = document.getElementById('modal-input');
         this.modalCancel = document.getElementById('modal-cancel');
         this.modalConfirm = document.getElementById('modal-confirm');
+        this.searchInput = document.getElementById('search-input');
+        this.searchBtn = document.getElementById('search-btn');
+        this.searchResults = document.getElementById('search-results');
     }
 
     /**
@@ -43,6 +46,18 @@ class TodoManager {
             }
         });
         this.clearAllBtn.addEventListener('click', () => this.confirmClearAllTasks());
+
+        this.searchBtn.addEventListener('click', () => this.searchTasks());
+        this.searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.searchTasks();
+            }
+        });
+        this.searchInput.addEventListener('input', () => {
+            if (this.searchInput.value.trim() === '') {
+                this.searchResults.innerHTML = '';
+            }
+        });
 
         document.querySelectorAll('.input-section .priority-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -320,6 +335,61 @@ class TodoManager {
                 </div>
             </li>
         `).join('');
+    }
+
+    /**
+     * 搜索任务
+     */
+    searchTasks() {
+        const keyword = this.searchInput.value.trim().toLowerCase();
+        if (!keyword) {
+            this.searchResults.innerHTML = '';
+            return;
+        }
+
+        const results = this.tasks.filter(task => 
+            task.text.toLowerCase().includes(keyword)
+        );
+
+        this.renderSearchResults(results);
+    }
+
+    /**
+     * 渲染搜索结果
+     * @param {Array} results - 搜索结果数组
+     */
+    renderSearchResults(results) {
+        if (results.length === 0) {
+            this.searchResults.innerHTML = `
+                <div class="no-results">未找到匹配的任务</div>
+            `;
+            return;
+        }
+
+        this.searchResults.innerHTML = results.map(task => `
+            <div class="search-result-item" onclick="todoManager.scrollToTask(${task.id})">
+                <span class="search-result-text">${this.escapeHtml(task.text)}</span>
+                <span class="search-result-priority ${task.priority}">${this.getPriorityText(task.priority)}</span>
+            </div>
+        `).join('');
+    }
+
+    /**
+     * 滚动到指定任务
+     * @param {number} taskId - 任务ID
+     */
+    scrollToTask(taskId) {
+        const taskItem = this.taskList.querySelector(`[data-id="${taskId}"]`);
+        if (!taskItem) return;
+
+        taskItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        taskItem.style.boxShadow = '0 0 0 4px rgba(33, 150, 243, 0.5)';
+        setTimeout(() => {
+            taskItem.style.boxShadow = '';
+        }, 2000);
+
+        this.searchResults.innerHTML = '';
+        this.searchInput.value = '';
     }
 
     /**

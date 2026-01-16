@@ -197,6 +197,112 @@ body {
     border-color: #9c27b0;
 }
 
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.search-input:focus {
+    border-color: #81c784;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(129, 199, 132, 0.2);
+}
+
+.search-input::placeholder {
+    color: #bdbdbd;
+}
+
+.search-btn {
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+}
+
+.search-results {
+    margin-bottom: 20px;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background: #e3f2fd;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+.search-result-item:hover {
+    background: #bbdefb;
+    transform: translateX(5px);
+}
+
+.search-result-text {
+    flex: 1;
+    font-size: 0.95rem;
+    color: #333;
+    word-break: break-word;
+}
+
+.search-result-priority {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+.search-result-priority.low {
+    background: #e8f5e9;
+    color: #4caf50;
+}
+
+.search-result-priority.medium {
+    background: #fff3e0;
+    color: #ff9800;
+}
+
+.search-result-priority.high {
+    background: #ffebee;
+    color: #f44336;
+}
+
+.search-result-priority.urgent {
+    background: #f3e5f5;
+    color: #9c27b0;
+}
+
+.no-results {
+    text-align: center;
+    padding: 20px;
+    color: #9e9e9e;
+    font-size: 0.95rem;
+}
+
 .task-list {
     list-style: none;
 }
