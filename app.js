@@ -295,6 +295,11 @@ class TodoManager {
 
         this.pendingCount.textContent = pending;
         this.completedCount.textContent = completed;
+
+        const sidebarPending = document.getElementById('sidebar-pending-count');
+        const sidebarCompleted = document.getElementById('sidebar-completed-count');
+        if (sidebarPending) sidebarPending.textContent = pending;
+        if (sidebarCompleted) sidebarCompleted.textContent = completed;
     }
 
     /**
