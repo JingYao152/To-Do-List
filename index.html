@@ -28,13 +28,20 @@
                     <input type="text" class="task-input" id="task-input" placeholder="你今天打算做些什么？">
                     <button class="add-btn" id="add-btn">➕ 添加任务</button>
                 </div>
-                <div class="priority-section">
-                    <span class="priority-label">优先级：</span>
-                    <div class="priority-options">
-                        <button class="priority-btn low selected" data-priority="low">🟢 低</button>
-                        <button class="priority-btn medium" data-priority="medium">🟡 中</button>
-                        <button class="priority-btn high" data-priority="high">🔴 高</button>
-                        <button class="priority-btn urgent" data-priority="urgent">🟣 紧急</button>
+                <div class="task-meta-row">
+                    <div class="priority-section">
+                        <span class="priority-label">优先级：</span>
+                        <div class="priority-options">
+                            <button class="priority-btn low selected" data-priority="low">🟢 低</button>
+                            <button class="priority-btn medium" data-priority="medium">🟡 中</button>
+                            <button class="priority-btn high" data-priority="high">🔴 高</button>
+                            <button class="priority-btn urgent" data-priority="urgent">🟣 紧急</button>
+                        </div>
+                    </div>
+                    <div class="deadline-section">
+                        <span class="deadline-label">截止日期：</span>
+                        <input type="date" class="deadline-input" id="deadline-input">
+                        <button class="clear-deadline-btn" id="clear-deadline-btn" title="清除截止日期">✕</button>
                     </div>
                 </div>
             </div>
@@ -102,6 +109,11 @@
                     <button class="priority-btn high" data-priority="high">🔴 高</button>
                     <button class="priority-btn urgent" data-priority="urgent">🟣 紧急</button>
                 </div>
+            </div>
+            <div class="modal-deadline-section">
+                <label class="modal-deadline-label">截止日期：</label>
+                <input type="date" class="modal-deadline-input" id="modal-deadline-input">
+                <button class="modal-clear-deadline-btn" id="modal-clear-deadline-btn" title="清除截止日期">✕</button>
             </div>
             <div class="modal-buttons">
                 <button class="modal-btn cancel" id="modal-cancel">取消</button>

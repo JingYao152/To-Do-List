@@ -248,6 +248,62 @@ body {
     border-color: #9c27b0;
 }
 
+.task-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.deadline-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.deadline-label {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.deadline-input {
+    padding: 6px 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.deadline-input:focus {
+    border-color: #81c784;
+    box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.2);
+}
+
+.clear-deadline-btn {
+    width: 26px;
+    height: 26px;
+    background: #ffebee;
+    color: #e53935;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.clear-deadline-btn:hover {
+    background: #e53935;
+    color: white;
+}
+
 .search-section {
     display: flex;
     gap: 8px;
@@ -553,6 +609,43 @@ body {
     transform: scale(1.05);
 }
 
+.task-deadline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #e3f2fd;
+    color: #1976d2;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+.task-deadline.overdue {
+    background: #ffebee;
+    color: #c62828;
+    animation: pulse 2s infinite;
+}
+
+.task-deadline.urgent {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.task-deadline-icon {
+    font-size: 0.8rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
 .empty-state {
     text-align: center;
     padding: 50px 20px;
@@ -796,6 +889,57 @@ body {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+}
+
+.modal-deadline-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.modal-deadline-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.modal-deadline-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.modal-deadline-input:focus {
+    border-color: #81c784;
+    box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.2);
+}
+
+.modal-clear-deadline-btn {
+    width: 32px;
+    height: 32px;
+    background: #ffebee;
+    color: #e53935;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.modal-clear-deadline-btn:hover {
+    background: #e53935;
+    color: white;
 }
 
 .modal-buttons {
@@ -1050,6 +1194,35 @@ body.dark-mode .priority-btn.urgent.selected {
     border-color: #9c27b0;
 }
 
+body.dark-mode .task-meta-row {
+    background: transparent;
+}
+
+body.dark-mode .deadline-label {
+    color: #bbb;
+}
+
+body.dark-mode .deadline-input {
+    background: #2d2d3a;
+    border-color: #3d3d4a;
+    color: #e0e0e0;
+}
+
+body.dark-mode .deadline-input:focus {
+    border-color: #81c784;
+    box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.2);
+}
+
+body.dark-mode .clear-deadline-btn {
+    background: #3d2a1a;
+    color: #ff7043;
+}
+
+body.dark-mode .clear-deadline-btn:hover {
+    background: #f4511e;
+    color: white;
+}
+
 body.dark-mode .search-input {
     background: #2d2d3a;
     border-color: #3d3d4a;
@@ -1105,6 +1278,21 @@ body.dark-mode .task-checkbox {
 
 body.dark-mode .task-checkbox:hover {
     background: #1a2a1a;
+}
+
+body.dark-mode .task-deadline {
+    background: #2d2d3a;
+    color: #90caf9;
+}
+
+body.dark-mode .task-deadline.overdue {
+    background: #3d0000;
+    color: #ef5350;
+}
+
+body.dark-mode .task-deadline.urgent {
+    background: #3d2a00;
+    color: #ffb74d;
 }
 
 body.dark-mode .export-btn {
@@ -1167,6 +1355,31 @@ body.dark-mode .modal-input::placeholder {
 
 body.dark-mode .modal-priority-label {
     color: #bbb;
+}
+
+body.dark-mode .modal-deadline-label {
+    color: #bbb;
+}
+
+body.dark-mode .modal-deadline-input {
+    background: #2d2d3a;
+    border-color: #3d3d4a;
+    color: #e0e0e0;
+}
+
+body.dark-mode .modal-deadline-input:focus {
+    border-color: #81c784;
+    box-shadow: 0 0 0 3px rgba(129, 199, 132, 0.2);
+}
+
+body.dark-mode .modal-clear-deadline-btn {
+    background: #3d2a1a;
+    color: #ff7043;
+}
+
+body.dark-mode .modal-clear-deadline-btn:hover {
+    background: #f4511e;
+    color: white;
 }
 
 body.dark-mode .empty-state-text {

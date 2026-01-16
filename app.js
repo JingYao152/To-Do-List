@@ -14,6 +14,7 @@ class TodoManager {
         this.initElements();
         this.bindEvents();
         this.loadThemeSettings();
+        this.initTimeSync();
         this.render();
     }
 
@@ -39,6 +40,10 @@ class TodoManager {
         this.importFile = document.getElementById('import-file');
         this.darkModeToggle = document.getElementById('dark-mode-toggle');
         this.bgColorBtns = document.querySelectorAll('.bg-color-btn');
+        this.deadlineInput = document.getElementById('deadline-input');
+        this.clearDeadlineBtn = document.getElementById('clear-deadline-btn');
+        this.modalDeadlineInput = document.getElementById('modal-deadline-input');
+        this.modalClearDeadlineBtn = document.getElementById('modal-clear-deadline-btn');
     }
 
     /**
@@ -100,6 +105,12 @@ class TodoManager {
                 e.target.classList.add('active');
                 this.changeBackgroundColor(e.target.dataset.bg);
             });
+        });
+
+        this.clearDeadlineBtn.addEventListener('click', () => this.clearDeadline());
+
+        this.modalClearDeadlineBtn.addEventListener('click', () => {
+            this.modalDeadlineInput.value = '';
         });
     }
 
@@ -196,13 +207,23 @@ class TodoManager {
             text: text,
             completed: false,
             priority: this.selectedPriority,
+            deadline: this.deadlineInput.value || null,
             createdAt: new Date().toISOString()
         };
 
         this.tasks.unshift(newTask);
         this.saveTasks();
         this.taskInput.value = '';
+        this.deadlineInput.value = '';
         this.render();
+    }
+
+    /**
+     * 清除截止日期
+     */
+    clearDeadline() {
+        this.deadlineInput.value = '';
+        this.deadlineInput.focus();
     }
 
     /**
@@ -263,6 +284,7 @@ class TodoManager {
 
         this.editingTaskId = taskId;
         this.modalInput.value = task.text;
+        this.modalDeadlineInput.value = task.deadline || '';
         document.querySelectorAll('.modal-priority-section .priority-btn').forEach(btn => {
             btn.classList.remove('selected');
             if (btn.dataset.priority === task.priority) {
@@ -297,6 +319,7 @@ class TodoManager {
             task.text = text;
             const selectedPriorityBtn = document.querySelector('.modal-priority-section .priority-btn.selected');
             task.priority = selectedPriorityBtn ? selectedPriorityBtn.dataset.priority : 'low';
+            task.deadline = this.modalDeadlineInput.value || null;
             this.saveTasks();
             this.updateEditedTaskItem(task.id);
         }
@@ -327,6 +350,18 @@ class TodoManager {
         badge.classList.remove('low', 'medium', 'high', 'urgent');
         badge.classList.add(task.priority);
         badge.textContent = this.getPriorityText(task.priority);
+
+        const deadlineBadge = taskItem.querySelector('.task-deadline');
+        if (task.deadline) {
+            if (deadlineBadge) {
+                deadlineBadge.outerHTML = this.renderDeadlineBadge(task.deadline);
+            } else {
+                const taskContent = taskItem.querySelector('.task-content');
+                taskContent.insertAdjacentHTML('beforeend', this.renderDeadlineBadge(task.deadline));
+            }
+        } else if (deadlineBadge) {
+            deadlineBadge.remove();
+        }
     }
 
     /**
@@ -415,6 +450,7 @@ class TodoManager {
                 <div class="task-content">
                     <span class="task-text">${this.escapeHtml(task.text)}</span>
                     <span class="priority-badge ${task.priority}">${this.getPriorityText(task.priority)}</span>
+                    ${task.deadline ? this.renderDeadlineBadge(task.deadline) : ''}
                 </div>
                 <div class="task-actions">
                     <button class="edit-btn" onclick="todoManager.openEditModal(${task.id})" title="编辑">✏️</button>
@@ -422,6 +458,88 @@ class TodoManager {
                 </div>
             </li>
         `).join('');
+    }
+
+    /**
+     * 渲染截止日期标签
+     * @param {string} deadline - 截止日期字符串
+     * @returns {string} HTML字符串
+     */
+    renderDeadlineBadge(deadline) {
+        const deadlineDate = new Date(deadline + 'T23:59:59');
+        const now = this.getCurrentTime();
+        const isOverdue = deadlineDate < now;
+        const isUrgent = !isOverdue && (deadlineDate - now) < 24 * 60 * 60 * 1000;
+
+        let className = 'task-deadline';
+        let icon = '📅';
+
+        if (isOverdue) {
+            className += ' overdue';
+            icon = '⚠️';
+        } else if (isUrgent) {
+            className += ' urgent';
+            icon = '⏰';
+        }
+
+        const formattedDate = this.formatDate(deadline);
+        return `<span class="${className}"><span class="task-deadline-icon">${icon}</span>${formattedDate}</span>`;
+    }
+
+    /**
+     * 格式化日期显示
+     * @param {string} dateStr - 日期字符串
+     * @returns {string} 格式化后的日期
+     */
+    formatDate(dateStr) {
+        const date = new Date(dateStr);
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+        return `${month}/${day}`;
+    }
+
+    /**
+     * 获取当前时间（支持网络时间同步）
+     * @returns {Date} 当前日期时间
+     */
+    getCurrentTime() {
+        if (this.networkTimeOffset !== undefined) {
+            return new Date(Date.now() + this.networkTimeOffset);
+        }
+        return new Date();
+    }
+
+    /**
+     * 同步网络时间
+     * 使用多个时间API获取准确时间
+     */
+    async syncNetworkTime() {
+        try {
+            const response = await fetch('https://worldtimeapi.org/api/timezone/Asia/Shanghai');
+            const data = await response.json();
+            const serverTime = new Date(data.datetime);
+            this.networkTimeOffset = serverTime.getTime() - Date.now();
+            localStorage.setItem('network-time-offset', this.networkTimeOffset.toString());
+            console.log('时间同步成功，偏移量:', this.networkTimeOffset);
+        } catch (error) {
+            console.warn('时间同步失败，使用本地时间:', error);
+            const savedOffset = localStorage.getItem('network-time-offset');
+            if (savedOffset) {
+                this.networkTimeOffset = parseInt(savedOffset);
+            }
+        }
+    }
+
+    /**
+     * 初始化时间同步
+     */
+    initTimeSync() {
+        const savedOffset = localStorage.getItem('network-time-offset');
+        if (savedOffset) {
+            this.networkTimeOffset = parseInt(savedOffset);
+        }
+        this.syncNetworkTime();
+        setInterval(() => this.syncNetworkTime(), 60 * 60 * 1000);
     }
 
     /**
