@@ -44,6 +44,8 @@ class TodoManager {
         this.clearDeadlineBtn = document.getElementById('clear-deadline-btn');
         this.modalDeadlineInput = document.getElementById('modal-deadline-input');
         this.modalClearDeadlineBtn = document.getElementById('modal-clear-deadline-btn');
+        this.shortcutBtns = document.querySelectorAll('.shortcut-btn');
+        this.setDefaultDeadline();
     }
 
     /**
@@ -108,6 +110,13 @@ class TodoManager {
         });
 
         this.clearDeadlineBtn.addEventListener('click', () => this.clearDeadline());
+
+        this.shortcutBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const days = parseInt(e.target.dataset.days);
+                this.setDeadlineByDays(days);
+            });
+        });
 
         this.modalClearDeadlineBtn.addEventListener('click', () => {
             this.modalDeadlineInput.value = '';
@@ -224,6 +233,30 @@ class TodoManager {
     clearDeadline() {
         this.deadlineInput.value = '';
         this.deadlineInput.focus();
+    }
+
+    /**
+     * 设置默认截止日期为当天
+     */
+    setDefaultDeadline() {
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        this.deadlineInput.value = `${year}-${month}-${day}`;
+    }
+
+    /**
+     * 根据天数设置截止日期
+     * @param {number} days - 天数
+     */
+    setDeadlineByDays(days) {
+        const date = new Date();
+        date.setDate(date.getDate() + days);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        this.deadlineInput.value = `${year}-${month}-${day}`;
     }
 
     /**
@@ -493,9 +526,10 @@ class TodoManager {
      */
     formatDate(dateStr) {
         const date = new Date(dateStr);
+        const year = date.getFullYear();
         const month = date.getMonth() + 1;
         const day = date.getDate();
-        return `${month}/${day}`;
+        return `${year}/${month}/${day}`;
     }
 
     /**

@@ -266,6 +266,7 @@ body {
     font-size: 0.85rem;
     color: #666;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .deadline-input {
@@ -302,6 +303,28 @@ body {
 .clear-deadline-btn:hover {
     background: #e53935;
     color: white;
+}
+
+.deadline-shortcuts {
+    display: flex;
+    gap: 4px;
+}
+
+.shortcut-btn {
+    padding: 6px 10px;
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.shortcut-btn:hover {
+    background: #1976d2;
+    color: white;
+    transform: translateY(-1px);
 }
 
 .search-section {
@@ -1221,6 +1244,18 @@ body.dark-mode .clear-deadline-btn {
 body.dark-mode .clear-deadline-btn:hover {
     background: #f4511e;
     color: white;
+}
+
+body.dark-mode .shortcut-btn {
+    background: #2d2d3a;
+    color: #90caf9;
+    border-color: #3d3d4a;
+}
+
+body.dark-mode .shortcut-btn:hover {
+    background: #1976d2;
+    color: white;
+    border-color: #1976d2;
 }
 
 body.dark-mode .search-input {
