@@ -586,6 +586,81 @@ body {
     box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
 }
 
+.theme-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.theme-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.theme-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.theme-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(63, 81, 181, 0.4);
+}
+
+.theme-toggle-btn.dark-active {
+    background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
+}
+
+.toggle-icon {
+    font-size: 1rem;
+}
+
+.bg-color-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.bg-color-btn {
+    width: 36px;
+    height: 36px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bg-color-btn:hover {
+    transform: scale(1.15);
+}
+
+.bg-color-btn.active {
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.3);
+}
+
 .data-management {
     display: flex;
     flex-direction: column;
@@ -865,4 +940,235 @@ body {
         padding-left: 0;
         padding-top: 15px;
     }
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+body.dark-mode .container {
+    background: rgba(30, 30, 40, 0.95);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+}
+
+body.dark-mode .header h1 {
+    color: #81c784;
+}
+
+body.dark-mode .stat-item,
+body.dark-mode .sidebar-stat-item {
+    background: #2d2d3a;
+}
+
+body.dark-mode .stat-number,
+body.dark-mode .sidebar-stat-value {
+    color: #81c784;
+}
+
+body.dark-mode .stat-label,
+body.dark-mode .sidebar-stat-label {
+    color: #81c784;
+}
+
+body.dark-mode .task-input {
+    background: #2d2d3a;
+    border-color: #3d3d4a;
+    color: #e0e0e0;
+}
+
+body.dark-mode .task-input::placeholder {
+    color: #888;
+}
+
+body.dark-mode .task-input:focus {
+    background: #353545;
+    border-color: #81c784;
+    box-shadow: 0 0 0 4px rgba(129, 199, 132, 0.2);
+}
+
+body.dark-mode .add-btn {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+body.dark-mode .priority-btn {
+    background: #2d2d3a;
+    border-color: #3d3d4a;
+    color: #bbb;
+}
+
+body.dark-mode .priority-btn:hover {
+    transform: scale(1.05);
+}
+
+body.dark-mode .priority-btn.low {
+    color: #81c784;
+    border-color: #2e7d32;
+    background: #1b3a1b;
+}
+
+body.dark-mode .priority-btn.low.selected {
+    background: #4caf50;
+    color: white;
+    border-color: #4caf50;
+}
+
+body.dark-mode .priority-btn.medium {
+    color: #ffb74d;
+    border-color: #e65100;
+    background: #3d2a00;
+}
+
+body.dark-mode .priority-btn.medium.selected {
+    background: #ff9800;
+    color: white;
+    border-color: #ff9800;
+}
+
+body.dark-mode .priority-btn.high {
+    color: #ef5350;
+    border-color: #c62828;
+    background: #3d0000;
+}
+
+body.dark-mode .priority-btn.high.selected {
+    background: #f44336;
+    color: white;
+    border-color: #f44336;
+}
+
+body.dark-mode .priority-btn.urgent {
+    color: #ba68c8;
+    border-color: #6a1b9a;
+    background: #2d003d;
+}
+
+body.dark-mode .priority-btn.urgent.selected {
+    background: #9c27b0;
+    color: white;
+    border-color: #9c27b0;
+}
+
+body.dark-mode .search-input {
+    background: #2d2d3a;
+    border-color: #3d3d4a;
+    color: #e0e0e0;
+}
+
+body.dark-mode .search-input::placeholder {
+    color: #888;
+}
+
+body.dark-mode .search-input:focus {
+    background: #353545;
+    border-color: #81c784;
+    box-shadow: 0 0 0 4px rgba(129, 199, 132, 0.2);
+}
+
+body.dark-mode .search-btn {
+    background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
+}
+
+body.dark-mode .search-result-item {
+    background: #2d2d3a;
+}
+
+body.dark-mode .search-result-item:hover {
+    background: #353545;
+}
+
+body.dark-mode .task-item {
+    background: #2d2d3a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .task-item:hover {
+    box-shadow: 0 4px 15px rgba(0, 128, 0, 0.2);
+}
+
+body.dark-mode .task-item.completed {
+    background: #1a2a1a;
+}
+
+body.dark-mode .task-text {
+    color: #e0e0e0;
+}
+
+body.dark-mode .task-item.completed .task-text {
+    color: #666;
+}
+
+body.dark-mode .task-checkbox {
+    border-color: #81c784;
+}
+
+body.dark-mode .task-checkbox:hover {
+    background: #1a2a1a;
+}
+
+body.dark-mode .export-btn {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+}
+
+body.dark-mode .import-btn {
+    background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
+}
+
+body.dark-mode .clear-all-btn {
+    background: #3d2a1a;
+    color: #ffab91;
+}
+
+body.dark-mode .clear-all-btn:hover {
+    background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
+    color: white;
+}
+
+body.dark-mode .theme-section {
+    background: #2d2d3a;
+    border-radius: 12px;
+}
+
+body.dark-mode .theme-label {
+    color: #bbb;
+}
+
+body.dark-mode .sidebar {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .data-management {
+    border-top-color: #3d3d4a;
+}
+
+body.dark-mode .modal {
+    background: #2d2d3a;
+}
+
+body.dark-mode .modal h3 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .modal-input {
+    background: #1a1a2a;
+    border-color: #3d3d4a;
+    color: #e0e0e0;
+}
+
+body.dark-mode .modal-input:focus {
+    border-color: #81c784;
+    box-shadow: 0 0 0 4px rgba(129, 199, 132, 0.2);
+}
+
+body.dark-mode .modal-input::placeholder {
+    color: #888;
+}
+
+body.dark-mode .modal-priority-label {
+    color: #bbb;
+}
+
+body.dark-mode .empty-state-text {
+    color: #666;
 }

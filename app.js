@@ -13,6 +13,7 @@ class TodoManager {
         this.editingTaskId = null;
         this.initElements();
         this.bindEvents();
+        this.loadThemeSettings();
         this.render();
     }
 
@@ -36,6 +37,8 @@ class TodoManager {
         this.exportBtn = document.getElementById('export-btn');
         this.importBtn = document.getElementById('import-btn');
         this.importFile = document.getElementById('import-file');
+        this.darkModeToggle = document.getElementById('dark-mode-toggle');
+        this.bgColorBtns = document.querySelectorAll('.bg-color-btn');
     }
 
     /**
@@ -88,6 +91,40 @@ class TodoManager {
                 e.target.classList.add('selected');
             });
         });
+
+        this.darkModeToggle.addEventListener('click', () => this.toggleDarkMode());
+
+        this.bgColorBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                this.bgColorBtns.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                this.changeBackgroundColor(e.target.dataset.bg);
+            });
+        });
+    }
+
+    /**
+     * 加载主题设置
+     */
+    loadThemeSettings() {
+        const isDarkMode = localStorage.getItem('dark-mode') === 'true';
+        const bgColor = localStorage.getItem('background-color') || 'green';
+
+        if (isDarkMode) {
+            document.body.classList.add('dark-mode');
+            this.darkModeToggle.classList.add('dark-active');
+            this.darkModeToggle.querySelector('.toggle-icon').textContent = '☀️';
+        }
+
+        document.querySelectorAll('.bg-color-btn').forEach(btn => {
+            if (btn.dataset.bg === bgColor) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        this.changeBackgroundColor(bgColor, false);
     }
 
     /**
@@ -104,6 +141,44 @@ class TodoManager {
      */
     saveTasks() {
         localStorage.setItem('todo-tasks', JSON.stringify(this.tasks));
+    }
+
+    /**
+     * 切换深色模式
+     */
+    toggleDarkMode() {
+        const isDarkMode = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('dark-mode', isDarkMode);
+
+        if (isDarkMode) {
+            this.darkModeToggle.classList.add('dark-active');
+            this.darkModeToggle.querySelector('.toggle-icon').textContent = '☀️';
+        } else {
+            this.darkModeToggle.classList.remove('dark-active');
+            this.darkModeToggle.querySelector('.toggle-icon').textContent = '🌙';
+        }
+    }
+
+    /**
+     * 切换背景颜色
+     * @param {string} color - 背景颜色名称
+     * @param {boolean} save - 是否保存到本地存储
+     */
+    changeBackgroundColor(color, save = true) {
+        const gradients = {
+            green: 'linear-gradient(135deg, #d7fbd3 0%, #a0dbe6 50%, #9daedb 100%)',
+            blue: 'linear-gradient(135deg, #bbdefb 0%, #90caf9 50%, #ce93d8 100%)',
+            sunset: 'linear-gradient(135deg, #ffccbc 0%, #ffab91 50%, #f48fb1 100%)',
+            purple: 'linear-gradient(135deg, #e1bee7 0%, #b39ddb 50%, #81d4fa 100%)',
+            dark: 'linear-gradient(135deg, #2d2d2d 0%, #1a1a2e 50%, #16213e 100%)'
+        };
+
+        if (gradients[color]) {
+            document.body.style.background = gradients[color];
+            if (save) {
+                localStorage.setItem('background-color', color);
+            }
+        }
     }
 
     /**
