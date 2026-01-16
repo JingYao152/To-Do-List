@@ -819,7 +819,6 @@ body {
 }
 
 .clear-all-btn {
-    width: 100%;
     padding: 12px;
     background: #fff3e0;
     color: #ff7043;
@@ -829,12 +828,40 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    margin-top: 15px;
     flex-shrink: 0;
 }
 
 .clear-all-btn:hover {
     background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
+    color: white;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-shrink: 0;
+}
+
+.clear-completed-btn,
+.clear-all-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-completed-btn {
+    background: #e8f5e9;
+    color: #66bb6a;
+}
+
+.clear-completed-btn:hover {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
     color: white;
 }
 
@@ -1346,6 +1373,24 @@ body.dark-mode .clear-all-btn {
 body.dark-mode .clear-all-btn:hover {
     background: linear-gradient(135deg, #ff7043 0%, #f4511e 100%);
     color: white;
+}
+
+body.dark-mode .clear-completed-btn {
+    background: #1a2a1a;
+    color: #81c784;
+}
+
+body.dark-mode .clear-completed-btn:hover {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+    color: white;
+}
+
+body.dark-mode .export-btn {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+}
+
+body.dark-mode .import-btn {
+    background: linear-gradient(135deg, #5c6bc0 0%, #3f51b5 100%);
 }
 
 body.dark-mode .theme-section {

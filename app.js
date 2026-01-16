@@ -46,6 +46,7 @@ class TodoManager {
         this.modalClearDeadlineBtn = document.getElementById('modal-clear-deadline-btn');
         this.shortcutBtns = document.querySelectorAll('.shortcut-btn');
         this.setDefaultDeadline();
+        this.clearCompletedBtn = document.getElementById('clear-completed-btn');
     }
 
     /**
@@ -58,7 +59,6 @@ class TodoManager {
                 this.addTask();
             }
         });
-        this.clearAllBtn.addEventListener('click', () => this.confirmClearAllTasks());
 
         this.searchBtn.addEventListener('click', () => this.searchTasks());
         this.searchInput.addEventListener('keypress', (e) => {
@@ -121,6 +121,9 @@ class TodoManager {
         this.modalClearDeadlineBtn.addEventListener('click', () => {
             this.modalDeadlineInput.value = '';
         });
+
+        this.clearAllBtn.addEventListener('click', () => this.confirmClearAllTasks());
+        this.clearCompletedBtn.addEventListener('click', () => this.confirmClearCompletedTasks());
     }
 
     /**
@@ -408,6 +411,23 @@ class TodoManager {
         const confirmed = confirm('确定要清空所有任务吗？此操作不可恢复！');
         if (confirmed) {
             this.tasks = [];
+            this.saveTasks();
+            this.render();
+        }
+    }
+
+    /**
+     * 确认清除已完成任务
+     */
+    confirmClearCompletedTasks() {
+        const completedTasks = this.tasks.filter(t => t.completed);
+        if (completedTasks.length === 0) {
+            return;
+        }
+
+        const confirmed = confirm(`确定要清除 ${completedTasks.length} 个已完成任务吗？`);
+        if (confirmed) {
+            this.tasks = this.tasks.filter(t => !t.completed);
             this.saveTasks();
             this.render();
         }
