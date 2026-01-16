@@ -558,10 +558,11 @@ body {
 
 .priority-badge {
     font-size: 0.75rem;
-    padding: 4px 10px;
-    border-radius: 12px;
+    padding: 6px 12px;
+    border-radius: 10px;
     font-weight: 600;
     flex-shrink: 0;
+    transition: all 0.3s ease;
 }
 
 .priority-badge.low {
@@ -637,12 +638,13 @@ body {
     align-items: center;
     gap: 4px;
     font-size: 0.75rem;
-    padding: 4px 8px;
-    border-radius: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
     background: #e3f2fd;
     color: #1976d2;
     margin-left: 10px;
     flex-shrink: 0;
+    transition: all 0.3s ease;
 }
 
 .task-deadline.overdue {
