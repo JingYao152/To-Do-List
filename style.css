@@ -514,6 +514,44 @@ body {
     box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
 }
 
+.data-management {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.export-btn,
+.import-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.export-btn {
+    background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+    color: white;
+}
+
+.export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.import-btn {
+    background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+    color: white;
+}
+
+.import-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+}
+
 .clear-all-btn {
     width: 100%;
     padding: 15px;
@@ -699,5 +737,9 @@ body {
 
     .priority-badge {
         display: none;
+    }
+
+    .data-management {
+        flex-direction: column;
     }
 }

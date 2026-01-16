@@ -33,6 +33,9 @@ class TodoManager {
         this.searchInput = document.getElementById('search-input');
         this.searchBtn = document.getElementById('search-btn');
         this.searchResults = document.getElementById('search-results');
+        this.exportBtn = document.getElementById('export-btn');
+        this.importBtn = document.getElementById('import-btn');
+        this.importFile = document.getElementById('import-file');
     }
 
     /**
@@ -58,6 +61,10 @@ class TodoManager {
                 this.searchResults.innerHTML = '';
             }
         });
+
+        this.exportBtn.addEventListener('click', () => this.exportTasks());
+        this.importBtn.addEventListener('click', () => this.importFile.click());
+        this.importFile.addEventListener('change', (e) => this.importTasks(e));
 
         document.querySelectorAll('.input-section .priority-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -390,6 +397,126 @@ class TodoManager {
 
         this.searchResults.innerHTML = '';
         this.searchInput.value = '';
+    }
+
+    /**
+     * 导出任务为文本文件
+     */
+    exportTasks() {
+        if (this.tasks.length === 0) {
+            alert('没有任务可导出');
+            return;
+        }
+
+        const date = new Date().toLocaleDateString('zh-CN');
+        let content = `待办事项清单 - ${date}\n`;
+        content += '='.repeat(30) + '\n\n';
+
+        const pendingTasks = this.tasks.filter(t => !t.completed);
+        const completedTasks = this.tasks.filter(t => t.completed);
+
+        if (pendingTasks.length > 0) {
+            content += `待完成 (${pendingTasks.length})\n`;
+            content += '-'.repeat(20) + '\n';
+            pendingTasks.forEach((task, index) => {
+                const priorityText = this.getPriorityText(task.priority);
+                content += `${index + 1}. [ ] ${task.text} (${priorityText})\n`;
+            });
+            content += '\n';
+        }
+
+        if (completedTasks.length > 0) {
+            content += `已完成 (${completedTasks.length})\n`;
+            content += '-'.repeat(20) + '\n';
+            completedTasks.forEach((task, index) => {
+                const priorityText = this.getPriorityText(task.priority);
+                content += `${index + 1}. [x] ${task.text} (${priorityText})\n`;
+            });
+        }
+
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `待办事项_${new Date().toISOString().slice(0, 10)}.txt`;
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+
+    /**
+     * 从文本文件导入任务
+     * @param {Event} event - 文件输入事件
+     */
+    importTasks(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const content = e.target.result;
+            this.parseAndImportTasks(content);
+        };
+        reader.readAsText(file, 'UTF-8');
+        event.target.value = '';
+    }
+
+    /**
+     * 解析并导入任务
+     * @param {string} content - 文件内容
+     */
+    parseAndImportTasks(content) {
+        const lines = content.split('\n');
+        const newTasks = [];
+        let isTaskLine = false;
+
+        for (const line of lines) {
+            const trimmedLine = line.trim();
+
+            if (trimmedLine === '' || trimmedLine.includes('=') || 
+                trimmedLine.includes('待完成') || trimmedLine.includes('已完成') ||
+                trimmedLine.startsWith('-')) {
+                continue;
+            }
+
+            const taskMatch = trimmedLine.match(/^\d+\.\s*(\[.*\])\s*(.+)/);
+            if (taskMatch) {
+                const completed = taskMatch[1].includes('x');
+                const text = taskMatch[2].trim();
+                const priorityMatch = text.match(/\((.*)\)$/);
+                let priority = 'low';
+                let taskText = text;
+
+                if (priorityMatch) {
+                    const priorityText = priorityMatch[1];
+                    if (priorityText === '紧急') priority = 'urgent';
+                    else if (priorityText === '高') priority = 'high';
+                    else if (priorityText === '中') priority = 'medium';
+                    taskText = text.replace(/\s*\(.*\)$/, '').trim();
+                }
+
+                if (taskText) {
+                    newTasks.push({
+                        id: Date.now() + Math.random(),
+                        text: taskText,
+                        completed: completed,
+                        priority: priority,
+                        createdAt: new Date().toISOString()
+                    });
+                }
+            }
+        }
+
+        if (newTasks.length === 0) {
+            alert('未能从文件中解析出任务，请检查文件格式');
+            return;
+        }
+
+        const confirmed = confirm(`将导入 ${newTasks.length} 个任务。是否继续？`);
+        if (confirmed) {
+            this.tasks = [...newTasks, ...this.tasks];
+            this.saveTasks();
+            this.render();
+        }
     }
 
     /**
